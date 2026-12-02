@@ -1,0 +1,12 @@
+import { Ionicons } from '@expo/vector-icons';
+import { StyleSheet, Text, View } from 'react-native';
+import { AppHeader } from '@/components/AppHeader';
+import { Screen } from '@/components/Screen';
+import { helpItems } from '@/data/content';
+import { colors } from '@/theme';
+
+export default function HelpScreen() {
+  return <Screen><AppHeader title="Ajuda" back /><Text style={styles.kicker}>ORIENTAÇÃO INICIAL</Text><Text style={styles.title}>O que fazer depois de um golpe</Text><Text style={styles.description}>Se houver risco imediato, procure a instituição envolvida por um canal oficial.</Text>{helpItems.map(item => <View key={item.id} style={styles.card}><View style={styles.cardTitle}><Ionicons name="shield-checkmark-outline" size={23} color={colors.primary} /><Text style={styles.heading}>{item.title}</Text></View><Text style={styles.summary}>{item.description}</Text>{item.steps.map((step, index) => <View key={step} style={styles.step}><View style={styles.number}><Text style={styles.numberText}>{index + 1}</Text></View><Text style={styles.stepText}>{step}</Text></View>)}</View>)}<View style={styles.alert}><Ionicons name="information-circle" size={22} color={colors.primary} /><Text style={styles.alertText}>Este aplicativo oferece orientação educativa e não substitui o atendimento oficial.</Text></View></Screen>;
+}
+
+const styles = StyleSheet.create({ kicker: { color: colors.primary, fontSize: 11, letterSpacing: 1.5, fontWeight: '900' }, title: { color: colors.ink, fontSize: 29, lineHeight: 35, fontWeight: '900', marginTop: 8 }, description: { color: colors.muted, fontSize: 16, lineHeight: 24, marginTop: 10, marginBottom: 22 }, card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 16, padding: 18, marginBottom: 14 }, cardTitle: { flexDirection: 'row', alignItems: 'center', gap: 10 }, heading: { color: colors.ink, fontSize: 18, fontWeight: '900' }, summary: { color: colors.muted, marginTop: 8, marginBottom: 14 }, step: { flexDirection: 'row', gap: 11, marginTop: 10 }, number: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.pale, alignItems: 'center', justifyContent: 'center' }, numberText: { color: colors.primary, fontWeight: '900', fontSize: 12 }, stepText: { flex: 1, color: colors.body, lineHeight: 22 }, alert: { flexDirection: 'row', gap: 10, backgroundColor: colors.pale, borderRadius: 14, padding: 16, marginBottom: 12 }, alertText: { flex: 1, color: colors.body, lineHeight: 21 } });
