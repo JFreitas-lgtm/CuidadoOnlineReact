@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { AppButton } from '@/components/AppButton';
@@ -8,7 +8,8 @@ import { TextField } from '@/components/TextField';
 import { useApp } from '@/context/AppContext';
 import { colors } from '@/theme';
 
-export default function LoginScreen() {
+export function Login() {
+  const navigation = useNavigation();
   const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [errors, setErrors] = useState({});
   const { setUserName } = useApp();
   function login() {
@@ -16,7 +17,7 @@ export default function LoginScreen() {
     if (!email.includes('@')) next.email = 'Digite um e-mail válido.';
     if (password.length < 4) next.password = 'A senha precisa ter pelo menos 4 caracteres.';
     setErrors(next);
-    if (!Object.keys(next).length) { setUserName(email.split('@')[0]); router.replace('/inicio'); }
+    if (!Object.keys(next).length) { setUserName(email.split('@')[0]); navigation.replace('MainTabs', { screen: 'Inicio' }); }
   }
   return <Screen contentStyle={styles.screen}>
     <View style={styles.brand}><Brand /></View>
@@ -24,8 +25,8 @@ export default function LoginScreen() {
     <TextField label="E-mail" placeholder="voce@exemplo.com" keyboardType="email-address" autoCapitalize="none" value={email} onChangeText={setEmail} error={errors.email} />
     <TextField label="Senha" placeholder="Digite sua senha" secureTextEntry value={password} onChangeText={setPassword} error={errors.password} />
     <AppButton title="Entrar" onPress={login} />
-    <AppButton title="Continuar como visitante" variant="secondary" onPress={() => { setUserName('Visitante'); router.replace('/inicio'); }} style={styles.gap} />
-    <View style={styles.switch}><Text style={styles.muted}>Ainda não tem uma conta?</Text><TouchableOpacity onPress={() => router.push('/cadastro')}><Text style={styles.link}>Criar conta</Text></TouchableOpacity></View>
+    <AppButton title="Continuar como visitante" variant="secondary" onPress={() => { setUserName('Visitante'); navigation.replace('MainTabs', { screen: 'Inicio' }); }} style={styles.gap} />
+    <View style={styles.switch}><Text style={styles.muted}>Ainda não tem uma conta?</Text><TouchableOpacity onPress={() => navigation.navigate('Cadastro')}><Text style={styles.link}>Criar conta</Text></TouchableOpacity></View>
   </Screen>;
 }
 const styles = StyleSheet.create({ screen: { justifyContent: 'center', backgroundColor: colors.surface }, brand: { marginBottom: 48 }, welcome: { marginBottom: 28 }, kicker: { color: colors.primary, fontSize: 11, letterSpacing: 1.7, fontWeight: '900', marginBottom: 10 }, title: { color: colors.ink, fontSize: 31, fontWeight: '900', letterSpacing: -1 }, description: { color: colors.muted, fontSize: 16, lineHeight: 24, marginTop: 10 }, gap: { marginTop: 12 }, switch: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 7, marginTop: 22 }, muted: { color: colors.muted }, link: { color: colors.primary, fontWeight: '800' } });

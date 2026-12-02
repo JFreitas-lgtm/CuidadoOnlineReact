@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import { StyleSheet, Text, View } from 'react-native';
 import { AppButton } from '@/components/AppButton';
 import { AppHeader } from '@/components/AppHeader';
@@ -7,9 +7,10 @@ import { Screen } from '@/components/Screen';
 import { useApp } from '@/context/AppContext';
 import { colors } from '@/theme';
 
-export default function AccountScreen() {
+export function Conta() {
+  const navigation = useNavigation();
   const { userName, setUserName, resetProgress } = useApp();
-  function leave() { setUserName('Visitante'); router.replace('/'); }
+  function leave() { setUserName('Visitante'); navigation.reset({ index: 0, routes: [{ name: 'Login' }] }); }
   return <Screen><AppHeader title="Minha conta" back /><Text style={styles.kicker}>CONFIGURAÇÕES</Text><Text style={styles.title}>Minha conta</Text><View style={styles.profile}><View style={styles.avatar}><Text style={styles.initial}>{userName.charAt(0).toUpperCase()}</Text></View><View><Text style={styles.name}>{userName}</Text><Text style={styles.local}>Dados mantidos somente neste uso do app</Text></View></View><View style={styles.notice}><Ionicons name="cloud-offline-outline" size={24} color={colors.primary} /><Text style={styles.noticeText}>Esta versão não usa backend. Login e progresso são demonstrativos e reiniciam ao fechar o aplicativo.</Text></View><AppButton title="Limpar meu progresso" variant="secondary" onPress={resetProgress} style={styles.button} /><AppButton title="Sair" variant="ghost" onPress={leave} style={styles.button} /></Screen>;
 }
 

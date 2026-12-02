@@ -5,7 +5,7 @@ import { Screen } from '@/components/Screen';
 import { helpItems } from '@/data/content';
 import { colors } from '@/theme';
 
-export default function HelpScreen() {
+export function Ajuda() {
   return <Screen><AppHeader title="Ajuda" back /><Text style={styles.kicker}>ORIENTAÇÃO INICIAL</Text><Text style={styles.title}>O que fazer depois de um golpe</Text><Text style={styles.description}>Se houver risco imediato, procure a instituição envolvida por um canal oficial.</Text>{helpItems.map(item => <View key={item.id} style={styles.card}><View style={styles.cardTitle}><Ionicons name="shield-checkmark-outline" size={23} color={colors.primary} /><Text style={styles.heading}>{item.title}</Text></View><Text style={styles.summary}>{item.description}</Text>{item.steps.map((step, index) => <View key={step} style={styles.step}><View style={styles.number}><Text style={styles.numberText}>{index + 1}</Text></View><Text style={styles.stepText}>{step}</Text></View>)}</View>)}<View style={styles.alert}><Ionicons name="information-circle" size={22} color={colors.primary} /><Text style={styles.alertText}>Este aplicativo oferece orientação educativa e não substitui o atendimento oficial.</Text></View></Screen>;
 }
 

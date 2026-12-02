@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AppButton } from '@/components/AppButton';
@@ -9,15 +9,16 @@ import { useApp } from '@/context/AppContext';
 import { simulations } from '@/data/content';
 import { colors } from '@/theme';
 
-export default function SimulationScreen() {
-  const { id } = useLocalSearchParams();
+export function Simulacao() {
+  const navigation = useNavigation(); const { params } = useRoute();
+  const { id } = params ?? {};
   const simulation = simulations.find(item => item.id === id);
   const [seen, setSeen] = useState([]);
   const { completeSimulation } = useApp();
-  if (!simulation) return <Screen><AppHeader title="Simulação" back /><Text style={styles.title}>Simulação não encontrada</Text><AppButton title="Voltar" onPress={() => router.replace('/simulacoes')} style={styles.finish} /></Screen>;
+  if (!simulation) return <Screen><AppHeader title="Simulação" back /><Text style={styles.title}>Simulação não encontrada</Text><AppButton title="Voltar" onPress={() => navigation.navigate('Simulacoes')} style={styles.finish} /></Screen>;
   const done = seen.length === simulation.items.length;
   function toggle(index) { setSeen(current => current.includes(index) ? current : [...current, index]); }
-  function finish() { completeSimulation(simulation.id); router.replace('/progresso'); }
+  function finish() { completeSimulation(simulation.id); navigation.navigate('MainTabs', { screen: 'Progresso' }); }
   return <Screen><AppHeader title="Simulação" back /><Text style={styles.kicker}>DADOS TOTALMENTE FICTÍCIOS</Text><Text style={styles.title}>{simulation.title}</Text><Text style={styles.description}>{simulation.description}</Text><Text style={styles.instruction}>Toque em cada sinal para entender:</Text>{simulation.items.map((item, index) => {
     const open = seen.includes(index);
     return <Pressable key={item.label} accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => toggle(index)} style={[styles.item, open && styles.itemOpen]}><View style={styles.itemTitle}><Ionicons name={open ? 'checkmark-circle' : 'search'} size={21} color={open ? colors.green : colors.primary} /><Text style={styles.itemLabel}>{item.label}</Text></View>{open && <Text style={styles.explanation}>{item.explanation}</Text>}</Pressable>;

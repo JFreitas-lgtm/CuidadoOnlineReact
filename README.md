@@ -62,7 +62,9 @@ npm run check
 
 ## Estrutura principal
 
-- `src/app/`: telas e navegação com Expo Router.
+- `App.js`: ponto de entrada da aplicação e contêiner de navegação.
+- `src/routes.js`: pilha principal, barra inferior e URLs da versão web.
+- `src/pages/`: telas acessadas pelo React Navigation.
 - `src/components/`: componentes reutilizáveis.
 - `src/context/`: estado compartilhado da aplicação.
 - `src/data/`: conteúdo educativo temporário.

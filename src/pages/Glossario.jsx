@@ -4,7 +4,7 @@ import { Screen } from '@/components/Screen';
 import { glossary } from '@/data/content';
 import { colors } from '@/theme';
 
-export default function GlossaryScreen() {
+export function Glossario() {
   return <Screen><AppHeader title="Glossário" back /><Text style={styles.kicker}>CONSULTA RÁPIDA</Text><Text style={styles.title}>Glossário digital</Text><Text style={styles.description}>Entenda palavras comuns de segurança na internet.</Text>{glossary.map(item => <View key={item.term} style={styles.card}><Text style={styles.term}>{item.term}</Text><Text style={styles.definition}>{item.definition}</Text></View>)}</Screen>;
 }
 

@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/theme';
 
-export function RouteCard({ title, description, icon, route, completed }) {
-  return <Pressable accessibilityRole="button" onPress={() => router.push(route)} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
+export function RouteCard({ title, description, icon, screen, params, completed }) {
+  const navigation = useNavigation();
+  return <Pressable accessibilityRole="button" onPress={() => navigation.navigate(screen, params)} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
     <View style={styles.icon}><Ionicons name={icon} size={24} color={colors.primary} /></View>
     <View style={styles.copy}><Text style={styles.title}>{title}</Text><Text style={styles.description}>{description}</Text></View>
     {completed ? <Ionicons name="checkmark-circle" size={21} color={colors.green} /> : <Ionicons name="chevron-forward" size={21} color={colors.muted} />}
